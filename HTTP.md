@@ -81,7 +81,7 @@ Router::all('/', function() {
 
 ```
 > If you want to use specific request method for routing you can change `all` with
-`get`, `post`, `put`, `delete` or define a new one using `Route::serve`
+`get`, `post`, `put`, `delete` or define a new one using `Router::serve`
 
 ```php
 <?php
@@ -201,7 +201,7 @@ For example.
 ```php
 <?php
 
-\Lollipop\HTTP\Route::get('/', function() {
+\Lollipop\HTTP\Router::get('/', function() {
     return 'Hello World!';
 });
 
