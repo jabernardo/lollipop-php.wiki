@@ -37,9 +37,9 @@ to ```index.php``` so we'll be setting it up to handle requests.
 
 require_once('/path/to/lollipop/autoload.php');
 
-use \Lollipop\HTTP\Route;
+use \Lollipop\HTTP\Router;
 
-Route::all('/', function($req, $res) {
+Router::all('/', function($req, $res) {
     return $res->set('Hello World!');
 });
 
@@ -56,8 +56,12 @@ Lollipop's Routing system is very simple
    'callback'   => 'Controller.index', // or function
    'cacheable'  => true, // or false
    'cache_time' => 1440, // in minutes
-   'before'     => ['MiddleWare1', 'MiddleWare2'],
-   'after'      => ['MiddleWare3', function(Response $res, $args)]
+   'middlewares' => [
+        function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res, Callable $next) {
+            $res = $next($req, $res);
+            return $res;
+        }
+   ]
 ]
 ```
 
@@ -69,22 +73,11 @@ Also you could use our pre-defined methods.
 ```php
 <?php
 
-use \Lollipop\HTTP\Route;
+use \Lollipop\HTTP\Router;
 
-/**
- * Serve url with any request method
- *
- * @param   string  $path           URL path
- * @param   callback/string         Callback or Controller.Action
- * @param   bool    $cachable       Is URL cacheable (default is `false`)
- * @param   int     $cache_time     Cache time in minutes
- *
- * all($path, $callback, $cachable = false, $cache_time = 1440) {...
- *
- */
-Route::all('/', function() {
+Router::all('/', function() {
     return 'Hello World!';
-}, true);
+});
 
 ```
 > If you want to use specific request method for routing you can change `all` with
@@ -94,11 +87,11 @@ Route::all('/', function() {
 <?php
 
 // get, post, put or delete
-Route::get('/get', function() {
+Router::get('/get', function() {
     return 'GET'; 
 });
 
-Route::serve([
+Router::serve([
     'path' => 'sample',
     'method' => 'GET',
     'callback' => function($req, $res) {
@@ -107,7 +100,7 @@ Route::serve([
 ]);
 
 // Multiple request
-Route::serve([
+Router::serve([
     'path' => 'sample',
     'method' => ['GET', 'POST'],
     'callback' => function($req, $res) {
@@ -115,37 +108,31 @@ Route::serve([
     }
 ]);
 
-// Before and After Middlewares
-Route::serve([
+// Middlewares
+Router::serve([
     'path' => 'sample',
     'method' => ['GET', 'POST'],
     'callback' => function($req, $res) {
         $new_content = $res->get(true) . 'This is a sample';
         return $res->set($new_content);
     },
-    'before' => [
-        'TestMiddleware'
-    ],
-    'after' => [
-        function($req, $res) {
-            $new_content = $res->get(true) . ':AFTER';
-            
-            return $res->set($new_content);
+    'middlewares' => [
+        'TestMiddleware',
+        function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res, Callable $next) {
+            $res = $next($req, $res);
+            return $res;
         }
     ],
 ]);
 
 class TestMiddleware
 {
-    function handle ($req, $res) {
-        $new_content = 'BEFORE:' . $res->get(true);
+    function __invoke (\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res, Callable $next) {
+        $res = $next($req, $res);
         
-        return $res->set($new_content);
+        return $res;
     }
 }
-
-// outputs:
-// BEFORE:HelloThis is a sample:AFTER
 
 ```
 
@@ -159,9 +146,9 @@ Getting beautified URL parameters
 ```php
 <?php
 
-use \Lollipop\HTTP\Route;
+use \Lollipop\HTTP\Router;
 
-Route::get('/profile/(%s)', function($username) {
+Router::get('/profile/(%s)', function($username) {
    // @todo Insert code here 
 });
 
@@ -174,9 +161,9 @@ Route::get('/profile/(%s)', function($username) {
 ```php
 <?php
 
-use \Lollipop\HTTP\Route;
+use \Lollipop\HTTP\Router;
 
-Route::all('/', function($req, $res) {
+Router::all('/', function($req, $res) {
     $res->header('Content-Disposition: attachment; filename="name.json"');
     
     return $res->set(['name' => 'John Aldrich Bernardo']);
@@ -185,53 +172,24 @@ Route::all('/', function($req, $res) {
 
 ```
 
-### Prepare & Clean
-Prepare and Clean callbacks will enable you to set a global middleware to run before
-or after a route executed.
+### Router-Level Middlewares
+You could also add router-level middleware in your application
 
 ```php
 <?php
 
-use \Lollipop\HTTP\Route;
+use \Lollipop\HTTP\Router;
+use \Lollipop\HTTP\Request;
+use \Lollipop\HTTP\Response;
 
-Route::prepare(function($req, $res, ...$args) { // Route::clean(function($req, $res) {
-    // Functions here
+Router::addMiddleware(function(Request $req, Response $res, Callable next) {
+    // Before
+    $res = $next($req, $res);
+    // After
+    return $res;
 });
 
 ```
-
-### Forwarding response
-Let's you'll be removing to new routing keyword and don't want to lose your
-visitors you can forward the action to another route. It'll run like a 301 header.
-
-```php
-<?php
-
-use \Lollipop\HTTP\Route;
-
-Route::all('/newpage', function($req, $res, ...$args) {
-    return 'New Page'; 
-});
-
-Route::all('/oldpage', function($req, $res, ...$args) {
-    return Route::forward('newpage', $req, $res, $args);
-});
-
-
-```
-
-### Request Headers
-
-`lollipop-gzip` (true/false)
-- Force gzip compression
-
-### Response Headers
-
-`lollipop-forwarded` (true/false)
-- Will be set if `Route::forward` was called
-
-`lollipop-cache` (true/false)
-- Is page from cache?
 
 ## Response
 
@@ -255,7 +213,7 @@ Also you could also return a new Response object from a Route
 ```php
 <?php
 
-\Lollipop\Route::get('/', function() {
+\Lollipop\Router::get('/', function() {
     return (new Response([1, 2, 3]))
                 ->compress();
 });
