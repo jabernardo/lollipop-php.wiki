@@ -1,6 +1,21 @@
 # \\[Lollipop](https://github.com/jabernardo/lollipop-php)\Cache
 
-These page will show you on how-to use ```\Lollipop\Cache``` 
+> These page will show you on how-to use ```\Lollipop\Cache``` 
+
+Lollipop-PHP caches currently supports the following cache drivers:
+- filesystem
+- memcached
+
+In-order change driver, set cache driver in config
+
+```php
+'cache' => [
+        'driver' => 'memcached',
+        'servers' => [
+            [ 'memcached', '11211' ]
+        ]
+    ],
+```
 
 ### save($key, $data, $force = false, $ttl = 1440) ```:void```
 Save cache for data.
