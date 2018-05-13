@@ -54,7 +54,6 @@ Lollipop's Routing system is very simple
    'path'       => '/',
    'method'     => ['GET', 'POST'],
    'callback'   => 'Controller.index', // or function
-   'cacheable'  => true, // or false
    'cache_time' => 1440, // in minutes
    'middlewares' => [
         function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res, Callable $next) {
@@ -118,6 +117,7 @@ Router::serve([
     },
     'middlewares' => [
         'TestMiddleware',
+        'Namespace\\TestMiddleware2',
         function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res, Callable $next) {
             $res = $next($req, $res);
             return $res;
@@ -139,16 +139,17 @@ class TestMiddleware
 ### Parameters
 Getting beautified URL parameters
 
-- ```(%s)``` String
-- ```(%d)``` Numbers
-- ```(%%)``` Any character
-
 ```php
 <?php
 
 use \Lollipop\HTTP\Router;
 
-Router::get('/profile/(%s)', function($username) {
+
+Router::get('/search/{search}', function($username) {
+   // @todo Insert code here 
+});
+
+Router::get('/profile/{key:pattern}', function($username) {
    // @todo Insert code here 
 });
 
