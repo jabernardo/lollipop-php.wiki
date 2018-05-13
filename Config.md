@@ -80,9 +80,7 @@ Page not found properties
 #### cache ```:array```
 
 - ```folder``` Path for cache
-- ```driver``` Cache driver (sqlite/filesystem)
-
-> When using `sqlite` please do define `localdb` in config
+- ```driver``` Cache driver (filesystem/memcached)
 
 #### localdb ```:array```
 
@@ -102,27 +100,60 @@ Enable or Disable XSS injection in ```Page::render```
 These allows you to override configuration based from environment set.
 
 ```php
-
 <?php
 
-$config = [
-    'app' => [
-        'name' => 'Application Name',
-        'version' => '1.0'
-    ],
-    'db' => [
-        'host' => 'localhost',
-        'username' => 'root',
-        'password' => '',
-        'database' => 'database_name',
-        'cache' => true,
-        'cache_time' => 1440
-    ],
-    'environment' => 'dev',
-    'dev_tools' => true,
+return [
     'overrides' => [
+        
+        /**
+         * Development
+         * 
+         */
+         
+        'dev' => [
+            'cache' => [
+                    'driver' => 'memcached',
+                    'servers' => [
+                        [ 'memcached', '11211' ]
+                    ]
+                ],
+            'debugger' => true,
+            'db' => [
+                'host' => 'localhost',
+                'username' => 'root',
+                'password' => '',
+                'database' => 'aldrich'
+            ]
+        ],
+        
+        /**
+         * Staging
+         * 
+         */
+        
         'stg' => [
-            'dev_tools' => false
+            'debugger' => false,
+            'db' => [
+                'host' => 'localhost',
+                'username' => 'root',
+                'password' => '',
+                'database' => 'aldrich'
+            ]
+        ],
+        
+        /**
+         * Production
+         * 
+         */
+         
+        'prd' => [
+            'debugger' => false,
+            'db' => [
+                'host' => 'localhost',
+                'username' => 'root',
+                'password' => '',
+                'database' => 'aldrich'
+            ]
         ]
     ]
 ];
