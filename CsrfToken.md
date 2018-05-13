@@ -13,6 +13,8 @@ use \Lollipop\CsrfToken;
 $token = CsrfToken::get();
 
 ```
+### getKey() ```:string```
+Get token salt
 
 ### getName() ```:string```
 Get a token name
