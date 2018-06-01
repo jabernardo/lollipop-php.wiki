@@ -407,7 +407,7 @@ Create or update a cookie
 ```php
 <?php
 
-use \Lollipop\Cookie;
+use \Lollipop\HTTP\Cookie;
 
 Cookie::set('session_id', rand());
 
@@ -419,7 +419,7 @@ Get value of cookie
 ```php
 <?php
 
-use \Lollipop\Cookie;
+use \Lollipop\HTTP\Cookie;
 
 echo Cookie::get('session_id');
 
