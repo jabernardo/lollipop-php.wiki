@@ -1,6 +1,8 @@
-# \\[Lollipop](https://github.com/jabernardo/lollipop-php)\Security\CsrfToken
+# \\[Lollipop](https://github.com/jabernardo/lollipop-php)\Security
 
-These page will show you on how-to use ```\Lollipop\Security\CsrfToken``` 
+These page will show you on how-to use ```\Lollipop\Security``` libraries 
+
+## CsrfToken
 
 ### get() ```:string```
 Get a random token
