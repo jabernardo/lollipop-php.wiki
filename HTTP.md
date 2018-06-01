@@ -401,10 +401,6 @@ $response = $req->send([
 
 ## Cookie
 
-# \\[Lollipop](https://github.com/jabernardo/lollipop-php)\Cookie
-
-These page will show you on how-to use ```\Lollipop\Cookie``` 
-
 ### set($key, $value, $path = '/', $expiration = 2592000) ```:void```
 Create or update a cookie
 
