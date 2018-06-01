@@ -10,10 +10,13 @@ In-order change driver, set cache driver in config
 
 ```php
 'cache' => [
+        // Memcached
         'driver' => 'memcached',
         'servers' => [
             [ 'memcached', '11211' ]
-        ]
+        ],
+        // File
+        'folder' => '/path/to/cache/storage'
     ],
 ```
 
