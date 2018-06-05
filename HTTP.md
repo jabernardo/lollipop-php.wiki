@@ -300,6 +300,18 @@ $user_info = $req->get(['username', 'fullname', 'age']);
 
 ```
 
+## File Uploads
+Upload quickly.
+
+```php
+<?php
+
+// Multiple uploads also supported
+$req->file('post_image')->store('/path/to/upload');
+
+```
+
+
 ### send(array $options) ```:mixed```
 Simple cURL wrapper with Caching feature
 
