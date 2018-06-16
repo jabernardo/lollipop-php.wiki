@@ -76,10 +76,14 @@ Set current environment used
 #### security ```:array```
 ##### anti_xss ```:bool```
 ##### text ```:array```
-+ ```key``` The key.
-+ ```method``` See [openssl methods](https://secure.php.net/manual/en/function.openssl-get-cipher-methods.php)
-+ ```iv``` Initialization Vector
-
++ ```key``` ```:string``` The key.
++ ```method``` ```:name``` See [openssl methods](https://secure.php.net/manual/en/function.openssl-get-cipher-methods.php)
++ ```iv``` ```:string``` Initialization Vector
+##### anti_csrf ```:array```
++ ```enable``` ```:boolean``` Enable or disable this functionality (default `true`)
++ ```name``` ```:string``` Application keyword (default `sugar`)
++ ```key``` ```:string``` Salt
++ ```expiration``` ```:integer``` Expiration (default ```30 mins```)
 
 Enable or Disable XSS injection in ```Page::render```
 
