@@ -1,5 +1,4 @@
-# [Lollipop](http://github.com/jabernardo/lollipop-php) ![Travis: Build Status](https://travis-ci.org/jabernardo/lollipop-php.svg?branch=master "Travis: Build Status")
-
+# [Lollipop](http://github.com/jabernardo/lollipop-php)
 A slim and very flexible framework for PHP
 
 ###### IS LOLLIPOP FOR YOU?
