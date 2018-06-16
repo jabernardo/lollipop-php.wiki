@@ -47,10 +47,6 @@ composer require "jabernardo/lollipop-php"
 ```
 and start the development of your projects.
 
-###### RESOURCES
-
-See libraries documentation [here](https://github.com/jabernardo/lollipop-php/tree/master/Documentation).
-
 ## License
 
 The LMVC framework is open-sourced software licensed under the [MIT license](http://opensource.org/licenses/MIT).
