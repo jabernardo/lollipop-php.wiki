@@ -1,6 +1,9 @@
 # [Lollipop](http://github.com/jabernardo/lollipop-php)
 A slim and very flexible framework for PHP
 
+> Important notice!!! This document is for Lollipop-PHP version 3 and above only.
+> I'll be leaving version 2 behind.
+
 ###### IS LOLLIPOP FOR YOU?
 You can use Lollipop when you're creating a simple and powerful web application. Lollipop removed the weight of large frameworks. Also Lollipop was created to offer cool functionalities and speed.
 
