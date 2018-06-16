@@ -21,8 +21,7 @@ $config = [
         'cache' => true,
         'cache_time' => 1440
     ],
-    'environment' => 'dev',
-    'dev_tools' => true
+    'environment' => 'dev'
 ];
 
 \Lollipop\Config::load($config);
@@ -41,7 +40,6 @@ Folder(s) to include in autoload
 #### output ```:array```
 - ```compression``` Enable output compression (gzip)
 
-
 #### sugar ```:string```
 Override encryption key
 
@@ -53,29 +51,12 @@ Override encryption key
 - ```cache``` Enable or disable results caching
 - ```cache_time``` Cache expiration in minutes
 
-#### text ```:array```
-* ```security```
-+ ```key``` The key.
-+ ```method``` See [openssl methods](https://secure.php.net/manual/en/function.openssl-get-cipher-methods.php)
-+ ```iv``` Initialization Vector
-
-#### dev_tools ```:bool```
-Activate developers tools for your own benefit. Options below only triggered by request (GET/POST) sent to application.
-
-- ```purge_all_cache``` Purges all stored cache
-
 #### environment ```:string```
 Set current environment used
 
 - ```dev``` or ```development```
 - ```stg``` or ```staging```
 - ```prd``` or ```production```
-
-#### page_not_found ```:array```
-Page not found properties
-
-- ```show``` Show or hide page not founds
-- ```route``` Route for custom 404 Page Not Found
 
 #### cache ```:array```
 
@@ -92,7 +73,13 @@ Page not found properties
 - ```folder``` Path for logs
 - ```hourly``` Enable hourly format in log files
 
-#### anti_xss ```:bool```
+#### security ```:array```
+##### anti_xss ```:bool```
+##### text ```:array```
++ ```key``` The key.
++ ```method``` See [openssl methods](https://secure.php.net/manual/en/function.openssl-get-cipher-methods.php)
++ ```iv``` Initialization Vector
+
 
 Enable or Disable XSS injection in ```Page::render```
 
