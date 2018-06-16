@@ -1,6 +1,6 @@
-# \\[Lollipop](https://github.com/jabernardo/lollipop-php)\Database
+# \\[Lollipop](https://github.com/jabernardo/lollipop-php)\SQL
 
-These page will show you on how-to use ```\Lollipop\Database``` 
+These page will show you on how-to use ```\Lollipop\SQL``` 
 
 
 ## Configurations
@@ -44,10 +44,10 @@ it will return the ```mysqli_result``` object.
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
 
-$sql = Database::table('users')
+$sql = MySQLDatabase::table('users')
         ->select('*'); // or selectAll();
 
 echo 'SQL Statement: ', $sql, '<br>';
@@ -63,9 +63,9 @@ var_dump($sql->execute());
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
-$sql = Database::table('users')
+$sql = MySQLDatabase::table('users')
         ->select(['username', 'password']);
 ```
 
@@ -74,9 +74,9 @@ $sql = Database::table('users')
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
-$sql = Database::table('users')
+$sql = MySQLDatabase::table('users')
         ->where('username', '4ldrich')
         ->where('age', '=', 21)
         ->orWhere('email', '4ldrich')
@@ -88,9 +88,9 @@ $sql = Database::table('users')
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
-$sql = Database::table('users')
+$sql = MySQLDatabase::table('users')
         ->join('location', 'location.id', '=', 'users.location_id')
         // Can use leftJoin or rightJoin
         ->selectAll();
@@ -99,14 +99,14 @@ $sql = Database::table('users')
 
 ## Inserting Data 
 
-```Database::insert``` requires ```array(key=>value)``` as parameter
+```::insert``` requires ```array(key=>value)``` as parameter
 
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
-$sql = Database::table('products')
+$sql = MySQLDatabase::table('products')
         ->insert([
                 'sku' => 'ABCDE-56',
                 'qty' => 10.0,
@@ -120,9 +120,9 @@ $sql = Database::table('products')
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
-$sql = Database::table('products')
+$sql = MySQLDatabase::table('products')
         ->where('sku', 'ABCDE-56')
         ->update([
                 'qty' => 10.0,
@@ -136,9 +136,9 @@ $sql = Database::table('products')
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
-$sql = Database::table('cart')
+$sql = MySQLDatabase::table('cart')
         ->where('id', 1)
         ->where('sku', 'ABCDE-56')
         ->increment('qty', 1);
@@ -150,9 +150,9 @@ $sql = Database::table('cart')
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
-$sql = Database::table('users')
+$sql = MySQLDatabase::table('users')
         ->where('username', '4ldrich')
         ->remove();
         
@@ -163,9 +163,9 @@ $sql = Database::table('users')
 ```php
 <?php
 
-use \Lollipop\Database;
+use \Lollipop\SQL\Connection\MySQL as MySQLDatabase;
 
-$users = Database::raw('SELECT * FROM users')->execute();
+$users = MySQLDatabase::raw('SELECT * FROM users')->execute();
 
 ```
 
