@@ -1,7 +1,5 @@
 # \\[Lollipop](https://github.com/jabernardo/lollipop-php)\Cache
 
-> These page will show you on how-to use ```\Lollipop\Cache``` 
-
 Lollipop-PHP caches currently supports the following cache drivers:
 - filesystem
 - memcached
@@ -48,7 +46,7 @@ use \Lollipop\Cache;
 
 Cache::save('message', 'Hello World!');
 
-echo Cache::recover('message');
+echo Cache::get('message');
 
 ```
 
