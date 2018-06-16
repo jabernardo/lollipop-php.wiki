@@ -37,7 +37,7 @@ Cache::save('message', 'Hello World!');
 
 ```
 
-### recover($key) ```:string```
+### get($key) ```:string```
 Recover saved cache.
 
 ```php
