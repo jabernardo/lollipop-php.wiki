@@ -1,6 +1,6 @@
 # \\[Lollipop](https://github.com/jabernardo/lollipop-php)\Benchmark
 
-These page will show you on how-to use ```\Lollipop\Benchmark``` 
+A simple bench-marking library.
 
 ### mark($mark) ```:void```
 Mark this time.
