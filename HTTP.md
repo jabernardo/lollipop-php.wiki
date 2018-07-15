@@ -274,31 +274,129 @@ Apply HTTP headers and print-out response content.
 
 ## Request
 
-### is($requests) ```:bool```
-Check if expected request are fulfilled
+### input($name, $val = null) ```:mixed```
+Get input data. `$val` is used as default value if input wasn't existing.
 
 ```php
 <?php
 
-$req = \Lollipop\HTTP\Request();
-
-if ($req->is(['username', 'password'])) {
-    // Then login
-}
+\Lollipop\HTTP\Router::all('/submit', function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res) {
+    // Would be `null` if name wasn't found on
+    // received inputs
+    $name = $req->input('name');
+});
 
 ```
 
-### get($requests = null) ```:array```
-Get request received
+### inputs(array $names, $val = null) ```:array```
+Get inputs data. `$val` is used as default value if input wasn't existing.
 
 ```php
 <?php
 
-$req = \Lollipop\HTTP\Request();
-
-$user_info = $req->get(['username', 'fullname', 'age']);
+\Lollipop\HTTP\Router::all('/submit', function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res) {
+    // Would be `null` if name wasn't found on
+    // received inputs
+    $data = $req->inputs(['name', 'age']);
+});
 
 ```
+
+### query($name, $val = null) ```:mixed```
+Get query string from url. `$val` is used as default value if input wasn't existing.
+
+```php
+<?php
+
+\Lollipop\HTTP\Router::all('/submit', function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res) {
+    // Would be `null` if name wasn't found on
+    // received inputs
+    $name = $req->query('category');
+});
+
+```
+
+### queries(array $names, $default = null) ```:array```
+Get queries string from url. `$val` is used as default value if input wasn't existing.
+
+```php
+<?php
+
+\Lollipop\HTTP\Router::all('/submit', function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res) {
+    // Would be `null` if name wasn't found on
+    // received inputs
+    $name = $req->queries(['category', 'page']);
+});
+
+```
+
+### only(array $names, $default = null) ```:mixed```
+Get inputs. `$val` is used as default value if input wasn't existing.
+
+```php
+<?php
+
+\Lollipop\HTTP\Router::all('/submit', function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res) {
+    // Would be `null` if name wasn't found on
+    // received inputs
+    $name = $req->only(['name']);
+});
+
+```
+
+### except(array $name) ```:array```
+Get inputs except given.
+
+```php
+<?php
+
+\Lollipop\HTTP\Router::all('/submit', function(\Lollipop\HTTP\Request $req, \Lollipop\HTTP\Response $res) {
+    $name = $req->except(['name']);
+});
+
+```
+
+### all() ```:array```
+Returns all request variables
+
+### has($name) ```:bool```
+Check if input has been received.
+
+### hasInput($name) ```:bool```
+Alias `has`.
+
+### hasInputs(array $names) ```:bool```
+Check if inputs has been received.
+
+### hasQuery($name) ```:bool```
+Check if query string exists.
+
+### hasQueries(array $names) ```:bool```
+Check if query params exists.
+
+### method() ```:string```
+Returns active HTTP request method.
+
+### isMethod($method) ```:bool```
+Check if method is active.
+
+### url($component = -1) ```:string```
+Get request URL
+
+#### Params
+- `$component` ```:int``` URL parse_url component
+
+### header($header) ```:mixed```
+Get header.
+
+### headers() ```:array```
+Get all request headers.
+
+### cookie($name) ```:string```
+Get request cookie.
+
+### cookies() ```:array```
+Get all request cookies.
 
 ## File Uploads
 Upload quickly.
