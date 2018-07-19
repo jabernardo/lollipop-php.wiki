@@ -8,11 +8,14 @@ Log information message
 ### warn($message) ```:void```
 Log warning message
 
-### error($message, $exception = true) ```:void```
-Log an error message, if ```$exception``` was set to ```true``` will throw an exception
+### error($message) ```:void```
+Log an error message
 
-### notice($message) ```:void```
-Log a notification message
+### fatal($message) ```:void```
+Log a fatal message
+
+### debug($message) ```:void```
+Log a debug message
 
 ### get($type = null) ```:array```
 Get messages
